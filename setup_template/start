@@ -1,0 +1,3 @@
+#!/bin/bash
+
+docker run -p 80:80 -v $(pwd)/src:/app/src -v $(pwd)/assets:/app/assets mairovitzmario/diy-live-server:latest
