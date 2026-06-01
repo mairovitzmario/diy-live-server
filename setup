@@ -1,0 +1,30 @@
+#!/bin/bash
+SCRIPT_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+TARGET_INPUT=$1
+
+
+if [ -z $TARGET_INPUT ]; then
+    echo "Error! Please input the desired path for the project setup"
+    echo "Usage: "
+    echo "$0 <path>"
+
+    exit 1
+fi
+
+WORKING_DIR="$(realpath "$TARGET_INPUT")"
+
+cd $SCRIPT_DIR
+
+cp -r setup_template/* $WORKING_DIR
+
+rm $WORKING_DIR/assets/.gitkeep
+
+echo "\
+
+Project set up finished
+
+
+Tips:
+  - Run the ./start script to start the nginx webserver
+  - When refering to assets/, styles/, or scripts/, refer to them as is, instead of using relative paths. The nginx routing was configured with this in mind
+"
