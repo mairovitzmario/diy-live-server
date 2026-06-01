@@ -1,3 +1,4 @@
 #!/bin/bash
+DIR=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 
-docker run --rm -p 80:80 -v $(pwd)/src:/app/src -v $(pwd)/assets:/app/assets mairovitzmario/vanillabox:latest
+docker run --rm -p 80:80 -v $DIR/src:/app/src -v $DIR/assets:/app/assets mairovitzmario/vanillabox:latest
