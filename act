@@ -1,5 +1,18 @@
 #!/bin/bash
 
+cleanup() {
+  echo "Cleaning up"
+   
+  if [ ! -z "$DOCKERHUB_USERNAME" ] && [ ! -z "$DOCKER_IMAGE_NAME" ]; then
+    docker image prune -f --filter "reference=${DOCKERHUB_USERNAME}/${DOCKER_IMAGE_NAME}"
+  fi
+  
+  docker rm -f $(docker ps -a -q --filter "label=owner=act") 2>/dev/null || true
+}
+
+
+trap cleanup EXIT
+
 docker run --rm -it \
   --network host \
   -v /var/run/docker.sock:/var/run/docker.sock \
