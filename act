@@ -6,5 +6,5 @@ docker run --rm -it \
   -w /app \
   efrecon/act:v0.2.89 \
   --platform ubuntu-latest=catthehacker/ubuntu:act-latest \
-  --secret-file .env --var-file .env \
+  --secret-file .env.secrets --var-file .env.vars \
   -W .github/workflows/build-and-deploy-image.yaml "$@"
